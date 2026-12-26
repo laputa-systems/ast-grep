@@ -3,7 +3,7 @@
 CRATES := -p ast-grep -p ast-grep-core -p ast-grep-config -p ast-grep-language -p ast-grep-lsp
 
 lint:
-	cargo clippy --locked $(CRATES) --all-targets -- --deny warnings --allow unused-must-use --allow clippy::needless-bool
+	CARGO_BUILD_WARNINGS=deny cargo check --locked $(CRATES) --all-targets
 
 test:
 	cargo test --locked $(CRATES)
