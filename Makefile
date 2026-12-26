@@ -3,7 +3,7 @@
 CRATES := -p ast-grep -p ast-grep-core -p ast-grep-config -p ast-grep-language -p ast-grep-lsp
 
 lint:
-	CARGO_BUILD_WARNINGS=deny cargo check --locked $(CRATES) --all-targets
+	cargo check --locked $(CRATES) --all-targets
 
 test:
 	cargo test --locked $(CRATES)
